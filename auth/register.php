@@ -1,11 +1,9 @@
 <?php require_once __DIR__ . '/../config/database.php'; ?>
 <?php
-// Variables to hold the form data
 $name = $email = $password = $confirm_password = "";
 $errors = [];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Function to clean data
     function test_input($data)
     {
         $data = trim($data);
@@ -13,14 +11,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $data = htmlspecialchars($data);
         return $data;
     }
-
-    // Clean form data
     $name = test_input($_POST["name"]);
     $email = test_input($_POST["email"]);
     $password = $_POST["password"];
     $confirm_password = $_POST["confirm_password"];
 
-    // Server-side validation
     if ($password !== $confirm_password) {
         $errors[] = "Les mots de passe ne correspondent pas.";
     }
@@ -31,9 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $errors[] = "Nom invalide.";
     }
 
-    // If there are no validation errors, insert the data into the database
     if (empty($errors)) {
-        // Hash the password
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
         try {
@@ -43,11 +36,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt->bindParam(':email', $email);
             $stmt->bindParam(':password_hash', $hashedPassword);
 
-            $role = 'enseignant'; // default role
+            $role = 'enseignant'; 
             $stmt->bindParam(':role', $role);
 
             if ($stmt->execute()) {
-                // Redirect to the login page after successful registration
                 header("Location: login.php");
                 exit();
             } else {

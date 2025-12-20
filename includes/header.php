@@ -1,4 +1,4 @@
-<?php require_once __DIR__ . '/../config/database.php';
+<?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -6,6 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,6 +14,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
+
 <body class="bg-gray-50 ">
     <!-- Navigation Enseignant -->
     <nav class="bg-white shadow-lg  w-full z-50">
@@ -25,16 +27,16 @@ if (session_status() === PHP_SESSION_NONE) {
                         <span class="ml-3 px-3 py-1 bg-indigo-100 text-indigo-700 text-xs font-semibold rounded-full">Enseignant</span>
                     </div>
                     <div class="hidden md:ml-10 md:flex md:space-x-8">
-                        <a href="dashboard.php" onclick="showSection('dashboard')" class="border-indigo-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                        <a href="/qodex/enseignant/dashboard.php" class="border-indigo-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
                             <i class="fas fa-home mr-2"></i>Tableau de bord
                         </a>
-                        <a href="categories.php" onclick="showSection('categories')" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                        <a href="/qodex/enseignant/categories.php" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
                             <i class="fas fa-folder mr-2"></i>Catégories
                         </a>
-                        <a href="manage_quizes.php" onclick="showSection('quiz')" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                        <a href="/qodex/enseignant/manage_quizes.php" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
                             <i class="fas fa-clipboard-list mr-2"></i>Mes Quiz
                         </a>
-                        <a href="view_results.php" onclick="showSection('results')" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                        <a href="/qodex/enseignant/view_results.php" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
                             <i class="fas fa-chart-bar mr-2"></i>Résultats
                         </a>
                     </div>
@@ -50,7 +52,7 @@ if (session_status() === PHP_SESSION_NONE) {
                                     AB
                                 </div>
                                 <div class="hidden md:block text-left">
-                                    <div class="text-sm font-medium text-gray-900">Ahmed Benjelloun</div>
+                                    <div class="text-sm font-medium text-gray-900"><?= $_SESSION['nom'] ?></div>
                                     <div class="text-xs text-gray-500">Enseignant</div>
                                 </div>
                                 <i class="fas fa-chevron-down text-gray-500"></i>
@@ -66,7 +68,7 @@ if (session_status() === PHP_SESSION_NONE) {
                                 <a href="#student" onclick="switchToStudent()" class="block px-4 py-2 text-sm text-blue-600 hover:bg-gray-100">
                                     <i class="fas fa-exchange-alt mr-2"></i>Espace Étudiant
                                 </a>
-                                <a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
+                                <a href="/qodex/logout.php" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
                                     <i class="fas fa-sign-out-alt mr-2"></i>Déconnexion
                                 </a>
                             </div>
@@ -75,4 +77,10 @@ if (session_status() === PHP_SESSION_NONE) {
                 </div>
             </div>
         </div>
+        <script>
+            function toggleDropdown() {
+                const dropdown = document.getElementById('userDropdown');
+                dropdown.classList.toggle('hidden');
+            }
+        </script>
     </nav>

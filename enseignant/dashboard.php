@@ -1,33 +1,26 @@
+<?php require_once __DIR__ . "/../config/database.php"; ?>
 <?php require_once __DIR__ . "/../includes/header.php"; ?>
 <?php
-
-
-// Check if the user is not logged in, then redirect the user to login page
 if (!isset($_SESSION["userid"])) {
     header("location: login.php");
     exit;
 }
 $user = $_SESSION['user'];
 
-// 2. Fetch Real Stats from Database
 try {
-    // Count total quizzes for this specific teacher
     $stmtQuiz = $pdo->prepare("SELECT COUNT(*) FROM quiz WHERE user_id = :id");
     $stmtQuiz->execute(['id' => $user['id']]);
     $totalQuizzes = $stmtQuiz->fetchColumn();
 
-    // Count categories (or total students, depending on your table names)
     $stmtCat = $pdo->query("SELECT COUNT(*) FROM category");
     $totalCategories = $stmtCat->fetchColumn();
 
 } catch (PDOException $e) {
-    // Fallback values if tables don't exist yet
     $totalQuizzes = 0;
     $totalCategories = 0;
 }
 
 ?>
-
 <!-- Dashboard Section -->
         <div id="dashboard" class="section-content">
             <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
@@ -38,9 +31,9 @@ try {
                         <a href="categories.php?action=create" class="bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold hover:bg-indigo-50 transition">
                             <i class="fas fa-folder-plus mr-2"></i>Nouvelle Catégorie
                         </a>
-                        <button onclick="showSection('quiz'); openModal('createQuizModal')" class="bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-800 transition">
+                        <a href="manage_quizes.php" class="bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-800 transition">
                             <i class="fas fa-plus-circle mr-2"></i>Créer un Quiz
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>
