@@ -2,6 +2,17 @@
 <?php require_once __DIR__ . "/../includes/header.php";
 ?>
 <?php
+if(isset($_GET['action']) && $_GET['action'] == 'delete') {
+    $quizid = $_GET['id'];
+    $del = $pdo->prepare("DELETE FROM quiz WHERE id = :id");
+    $del->bindValue(':id',$quizid);
+    $del->execute();
+}elseif(isset($_GET['action']) && $_GET['action'] == 'edit') {
+    $quizid = $_GET['id'];
+    $edit = $pdo->prepare("SELECT qz.titre,qz.description,qs.question,qs.option1,qs.option2,qs.option3,qs.option4,qs.correct_option FROM quiz AS qz JOIN question AS qs ON qz.id = qs.quiz_id WHERE id = :id");
+    $edit->bindValue(':id',$quizid);
+    $edit->execute();
+}
 try {
     $stmt = $pdo->prepare("
         SELECT
@@ -95,9 +106,9 @@ include 'add_quiz.php';
                                 <button class="text-blue-600 hover:text-blue-700">
                                     <i class="fas fa-edit"></i>
                                 </button>
-                                <button class="text-red-600 hover:text-red-700">
+                                <a href="manage_quizes.php?action=delete&id=<?= $quiz['quiz_id'] ?>" class="text-red-600 hover:text-red-700">
                                     <i class="fas fa-trash"></i>
-                                </button>
+                                </a>
                             </div>
                         </div>
                         <h3 class="text-xl font-bold text-gray-900 mb-2"><?= $quiz['quiz_nom'] ?></h3>
